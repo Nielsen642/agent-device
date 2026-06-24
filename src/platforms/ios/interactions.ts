@@ -8,7 +8,6 @@ import { runMacosDesktopScroll } from './desktop-scroll.ts';
 import {
   normalizeAppleScrollResult,
   normalizeAppleScrollResultWithResolvedFrame,
-  readFiniteNumber,
   scrollRunnerFields,
   type AppleScrollOptions,
 } from './scroll.ts';
@@ -366,11 +365,5 @@ async function runAppleScroll(
     runnerOpts,
   );
 
-  const referenceWidth = readFiniteNumber(runnerResult.referenceWidth);
-  const referenceHeight = readFiniteNumber(runnerResult.referenceHeight);
-  if (referenceWidth !== undefined && referenceHeight !== undefined)
-    return normalizeAppleScrollResultWithResolvedFrame(runnerResult, direction, options);
-
-  // Missing frame dims: derive pixels from endpoint travel instead of throwing.
-  return normalizeAppleScrollResult(runnerResult, { amount: options?.amount });
+  return normalizeAppleScrollResultWithResolvedFrame(runnerResult, direction, options);
 }
